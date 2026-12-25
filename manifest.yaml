@@ -1,0 +1,632 @@
+schema: 1
+name: sesamex-nx7-yolov8
+chip: NX-7100-D032-L
+bstnnx: bst_ai_tools 2.2.0-a2000l (BSTNNX FP16)
+bsnnrt: 0.13 (board libbsnnrt v1.5.7)
+precision: f16
+input:
+  size:
+  - 640
+  - 640
+  format: RGB
+  mean: 0
+  scale: 0.00390625
+task:
+  description: object detection / instance segmentation / pose estimation / image classification
+  chips:
+    a2000l:
+    - variant: yolov8n
+      task: det
+      fps_sampbench: 1084.60
+      files:
+        metadata.bin:
+          size: 226
+          sha256: aafd14468905830c2dd9d592935eb90b3962fd0bebfd3f2c514bb1bd279adddf
+        weight_0.bin:
+          size: 7751424
+          sha256: 0c97661eccfe84c59ebba53479bee299db6824ac66b342bf954168e748ccbd2f
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 121692
+          sha256: 9c18a96fa40a1d9cc42c286bf5ab49a15505a942307d839b5284562bbe000d2e
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_det/yolov8n_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999999'
+          max_mae: '0.009567'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8s
+      task: det
+      fps_sampbench: 683.53
+      files:
+        metadata.bin:
+          size: 226
+          sha256: 46c614e17b301a4d323e1ef3dc604f7510c22622fbb45078ea64e3b8d4b0b555
+        weight_0.bin:
+          size: 22787168
+          sha256: d1ed61902e5021d5e8d86649f6b73c7b42991e76dd6a420fe34f98f7a4185879
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 147632
+          sha256: 8fd6d43ebeafcc6ac3ba23e39fb76f5176e3bac4d36b40793cf99943ba751459
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_det/yolov8s_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999999'
+          max_mae: '0.009059'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8m
+      task: det
+      fps_sampbench: 343.29
+      files:
+        metadata.bin:
+          size: 226
+          sha256: 1bfa35e388d60f2cbb44b450912d9634379a20c577c8b35c6d71a915e9d74d3d
+        weight_0.bin:
+          size: 51773024
+          sha256: aa3bf33cf67b0c79374ff57753f6ab0ce71ead7f3ec1a6aceb14f6f9fb54dedd
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 201456
+          sha256: 976d81c50449ccf598dea19916bf45d9974a2c9661655e413a6a9673a8aeeaa0
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_det/yolov8m_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999999'
+          max_mae: '0.008217'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8l
+      task: det
+      fps_sampbench: 193.57
+      files:
+        metadata.bin:
+          size: 226
+          sha256: a4048a3ae252b735bf7904ec6613c1a960fe01e457f18841c20c2ee5e90651ba
+        weight_0.bin:
+          size: 84308672
+          sha256: 7af9f80972e2be1b5a298c8bc4b677167d0961560392646f7e2c8db87c764d0c
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 277648
+          sha256: 5c06929984bedfc4ee8f50e81c943994f336999c8a9e4b8b927cdb63c328891a
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_det/yolov8l_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999996'
+          max_mae: '0.017568'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8x
+      task: det
+      fps_sampbench: 127.76
+      files:
+        metadata.bin:
+          size: 226
+          sha256: 4793236fd4dfb16be4a3ffbe74337036d9ac407a92f5f7c56deb02e90e546342
+        weight_0.bin:
+          size: 133018592
+          sha256: 62f511cea1ae7eb1853d64fa509c7374680efa8aca71656d8b48174e5143d374
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 277648
+          sha256: a02856606252c8c2141edb93d11f49b0efbff7dd28b508d315db017978013d57
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_det/yolov8x_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999997'
+          max_mae: '0.015343'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8n-seg
+      task: seg
+      fps_sampbench: 908.27
+      files:
+        metadata.bin:
+          size: 302
+          sha256: 4d2e1f847201ac3f064c931f692879c7bc3f60b60c13f476d59a17a5f3d0aaa6
+        weight_0.bin:
+          size: 8265728
+          sha256: 43b237e556d5b18c035d5906fb3a48f6f5aed81802feaa8b589779fd3e13c93c
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 142172
+          sha256: c468e2d74cc3782acbb66812d8d56f1a398be5cf9b91249721cd0e158444034d
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_seg/yolov8n-seg_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999973'
+          max_mae: '0.004275'
+          tensors_passed: 2/2
+          result: PASS
+    - variant: yolov8s-seg
+      task: seg
+      fps_sampbench: 539.67
+      files:
+        metadata.bin:
+          size: 302
+          sha256: 02983a3de52e13b7275313debff3311bb4b4a5c06cd0fbfe41999adfc2d3f0fb
+        weight_0.bin:
+          size: 24068800
+          sha256: 766fa52b806f33ee2cefea3fd8831eac3ca653ae27e91bdb340221f08fc0a6b3
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 171088
+          sha256: fcf81c8d27185477be490a68451bd9e62f591d70caf66c7c95f521042c638fe6
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_seg/yolov8s-seg_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999980'
+          max_mae: '0.003525'
+          tensors_passed: 2/2
+          result: PASS
+    - variant: yolov8m-seg
+      task: seg
+      fps_sampbench: 265.46
+      files:
+        metadata.bin:
+          size: 302
+          sha256: 4898aeb44cfc51569c1f930817ac385089ebe58b097ef7d2009ae063353cd971
+        weight_0.bin:
+          size: 54554400
+          sha256: cf7dfaa6ab042c2ebec74e770b62e92627e01f777f9724612465bbeaaa6b8e16
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 224268
+          sha256: 6f9386d76eb9e18239ae4a0bfb20cafa7a4d4a430f5f93a835831b0c51ebcb17
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_seg/yolov8m-seg_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999972'
+          max_mae: '0.002470'
+          tensors_passed: 2/2
+          result: PASS
+    - variant: yolov8l-seg
+      task: seg
+      fps_sampbench: 150.31
+      files:
+        metadata.bin:
+          size: 306
+          sha256: 91738fcd0f8a31780de3c7bd5b0eda104c6bf2d6f3872d2538edda12e0db5d03
+        weight_0.bin:
+          size: 88678464
+          sha256: a256ea4bb10e12119c3b2399ca92950c841a9611116e36b4ec6947f2a4cdc9db
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 303104
+          sha256: 4cf66901c332e951825f39508aa766bce6acdb8e63bcabbeb0f23ea054c02a7d
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_seg/yolov8l-seg_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999866'
+          max_mae: '0.005061'
+          tensors_passed: 2/2
+          result: PASS
+    - variant: yolov8x-seg
+      task: seg
+      fps_sampbench: 88.64
+      files:
+        metadata.bin:
+          size: 307
+          sha256: 45714eb9720d8fde0af664eaa7e2272a55fcf8271ec75256974903668587cf83
+        weight_0.bin:
+          size: 140406880
+          sha256: 0171b13b81b3904aca8283fa1314fc822a9d7a2c9825601516643ae428a7f932
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 325252
+          sha256: 3c6b69a73bea865ea2146c1f5b5439145cd9b11687374fe59a801533771c449f
+        rvv_lib.bin:
+          size: 163840
+          sha256: 2812bc1643442aab55f7572b44467a748e9bbd124c199327deb5bf42dda7ffe1
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_seg/yolov8x-seg_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999909'
+          max_mae: '0.003911'
+          tensors_passed: 2/2
+          result: PASS
+    - variant: yolov8n-pose
+      task: pose
+      fps_sampbench: 615.76
+      files:
+        metadata.bin:
+          size: 228
+          sha256: bdcc593d14673a3612e4c18d6973a0a4117213a6d1ea426db14a1fa3df8ebebf
+        weight_0.bin:
+          size: 11701088
+          sha256: d61acf446e0f378779926391922f92a5020c843e94b88af9b00679363c8c808d
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 145944
+          sha256: d4736d0eba2948a1f029b2b23f91f899e1084bd3ec89a4a6f49842be4134b8af
+        rvv_lib.bin:
+          size: 163840
+          sha256: d31267d35e0e91ff6e0d9f76b1dc696dcf5280887a3d399ccb1144c64a08a607
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_pose/yolov8n-pose_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999999'
+          max_mae: '0.094164'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8s-pose
+      task: pose
+      fps_sampbench: 454.34
+      files:
+        metadata.bin:
+          size: 228
+          sha256: 3cfc006b80a0cdfe0b9d370e50e514e4b5af6f4b1275d98adc99ef710939bbe8
+        weight_0.bin:
+          size: 27506720
+          sha256: 185405c5cf78739a3bd87a631edf43edc123f22decf3fc74dc73c68315882e60
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 172216
+          sha256: 8983e1a54777b09f92a0284c616e41dbfb181a2c78fd5d5bb1b603f2eefb19d8
+        rvv_lib.bin:
+          size: 163840
+          sha256: d31267d35e0e91ff6e0d9f76b1dc696dcf5280887a3d399ccb1144c64a08a607
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_pose/yolov8s-pose_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '1.000000'
+          max_mae: '0.079231'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8m-pose
+      task: pose
+      fps_sampbench: 273.00
+      files:
+        metadata.bin:
+          size: 228
+          sha256: 22c4cd37dca89b83efa0b9aeb4b98c76045b8f01825cf95bc54cc0b4cf86fac0
+        weight_0.bin:
+          size: 56740544
+          sha256: 5b2b4eded3cb12d17852feaf6e5fa9f7c335fc91aa969dc7f518b94896385b40
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 226468
+          sha256: 45112013416217acd1e1f989803ef1d4eecd5a9b97aae52904cc51ec361d83e4
+        rvv_lib.bin:
+          size: 163840
+          sha256: d31267d35e0e91ff6e0d9f76b1dc696dcf5280887a3d399ccb1144c64a08a607
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_pose/yolov8m-pose_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999999'
+          max_mae: '0.096907'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8l-pose
+      task: pose
+      fps_sampbench: 168.38
+      files:
+        metadata.bin:
+          size: 228
+          sha256: a2f042513cdf322fd517deea07da3b9ec76b68444478a074d4d7829566082fea
+        weight_0.bin:
+          size: 89569472
+          sha256: 980683d14a7506e573a730c1cad0e4b8294b54ced3f74f8ae4da226d426a75a0
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 304168
+          sha256: 638bd07ab3c4e335cf02b6dc4f9881d3b24ff3867eb1d658ab78fbf4e08d0d9d
+        rvv_lib.bin:
+          size: 163840
+          sha256: d31267d35e0e91ff6e0d9f76b1dc696dcf5280887a3d399ccb1144c64a08a607
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_pose/yolov8l-pose_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999999'
+          max_mae: '0.113288'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8x-pose
+      task: pose
+      fps_sampbench: 115.22
+      files:
+        metadata.bin:
+          size: 228
+          sha256: 12d0df021eea65f8ac9d99efa6a604c4d2fb0c35593f3f0be403b184ab90eeee
+        weight_0.bin:
+          size: 139639008
+          sha256: 01c5001ffc740dfd35004f589aa8daf0ca3fc7c48db52684a3e35d312e211982
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 304168
+          sha256: 1186fe8ff1b8c502feb7068a348099c8955e74dcd0585eaef4553e1cd8cc7c97
+        rvv_lib.bin:
+          size: 163840
+          sha256: d31267d35e0e91ff6e0d9f76b1dc696dcf5280887a3d399ccb1144c64a08a607
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_pose/yolov8x-pose_build.log (2026-12-15)
+        board_eval:
+          images: 100 (test_data/eval100, 2026-12-19)
+          min_cosine_similarity: '0.999999'
+          max_mae: '0.124180'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8n-cls
+      task: cls
+      fps_sampbench: 2325.58
+      files:
+        metadata.bin:
+          size: 222
+          sha256: b2a3aaaa22fda7bb5e45f2e6905ed1f28a14d7a91aac5bb208bf67dd3e9ff8ab
+        weight_0.bin:
+          size: 5296384
+          sha256: 95f7f46dcc31b00102c2ada7f0c62fc6e93cbd359a542bd3e8302a50d14295b6
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 48632
+          sha256: b0c3d2a487a9d160adadbd4b1f77cb907c263d53e82b461c3019782f08da73e6
+        rvv_lib.bin:
+          size: 163840
+          sha256: 5441190d4504ef40290806fc0115b05f971e6204260ec1e2db58d130c16ee726
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_cls/yolov8n-cls_build.log (2026-12-15)
+        board:
+          date: '2026-12-18'
+          images: 100 (test_data/eval100, coco128)
+          reference: onnxruntime FP32 (conversion/assets/onnx)
+          min_cosine_similarity: '0.999860932'
+          max_mae: '0.000015553'
+          max_abs_error: '0.004121'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8s-cls
+      task: cls
+      fps_sampbench: 1464.13
+      files:
+        metadata.bin:
+          size: 223
+          sha256: c3aa3afd87c9192711b9556a1caada3e00cbd55902d7ad9e13dd723be56b6121
+        weight_0.bin:
+          size: 12185888
+          sha256: 6aec67c68638855397c472dcbc7d7abe2416bfe363b81ac726db7260823de2bc
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 56520
+          sha256: 0162d31e924302efc08199308111dba1c0f1dfe8fa6e0842158f9d2a0fcef9c0
+        rvv_lib.bin:
+          size: 163840
+          sha256: 5441190d4504ef40290806fc0115b05f971e6204260ec1e2db58d130c16ee726
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_cls/yolov8s-cls_build.log (2026-12-15)
+        board:
+          date: '2026-12-18'
+          images: 100 (test_data/eval100, coco128)
+          reference: onnxruntime FP32 (conversion/assets/onnx)
+          min_cosine_similarity: '0.999973710'
+          max_mae: '0.000007469'
+          max_abs_error: '0.003822'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8m-cls
+      task: cls
+      fps_sampbench: 636.13
+      files:
+        metadata.bin:
+          size: 224
+          sha256: 2014f18f9100c942e4c15b7d63a4f7356e0f3ee93c5b9ef2250530243eb0ec82
+        weight_0.bin:
+          size: 32650304
+          sha256: 5d7f83ea57f2a6682445a7f5571941704ea50bb39e8b80ad7cd2a24590c392cd
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 87556
+          sha256: 78a8b975679c5ebe6aa8a0be211be86554e2ed786dfa43fb40d6b79b188ab568
+        rvv_lib.bin:
+          size: 163840
+          sha256: 5441190d4504ef40290806fc0115b05f971e6204260ec1e2db58d130c16ee726
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_cls/yolov8m-cls_build.log (2026-12-15)
+        board:
+          date: '2026-12-18'
+          images: 100 (test_data/eval100, coco128)
+          reference: onnxruntime FP32 (conversion/assets/onnx)
+          min_cosine_similarity: '0.999942280'
+          max_mae: '0.000006076'
+          max_abs_error: '0.002266'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8l-cls
+      task: cls
+      fps_sampbench: 314.76
+      files:
+        metadata.bin:
+          size: 224
+          sha256: fc3d694a4aabc771e1cf8bd7b1151dfbd6e744345e7cf160c086c896569b2c59
+        weight_0.bin:
+          size: 70966176
+          sha256: 45c478c00c71f1a932300ad4df32cf6cf027f41468359a658702e6e110f9af68
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 132244
+          sha256: 8ac183a4b234983333340eca52c0808a4b6913ce9690d66f1a20b73d4ab4d037
+        rvv_lib.bin:
+          size: 163840
+          sha256: 5441190d4504ef40290806fc0115b05f971e6204260ec1e2db58d130c16ee726
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_cls/yolov8l-cls_build.log (2026-12-15)
+        board:
+          date: '2026-12-18'
+          images: 100 (test_data/eval100, coco128)
+          reference: onnxruntime FP32 (conversion/assets/onnx)
+          min_cosine_similarity: '0.999972058'
+          max_mae: '0.000006405'
+          max_abs_error: '0.002239'
+          tensors_passed: 1/1
+          result: PASS
+    - variant: yolov8x-cls
+      task: cls
+      fps_sampbench: 203.54
+      files:
+        metadata.bin:
+          size: 224
+          sha256: e57766fab19f72dc2bf44cc6702079a5b9d5f2c9a1240903423e44975f76cacd
+        weight_0.bin:
+          size: 109677760
+          sha256: 97b8b1c059f793c7cb9dbd9b55a9865fe2a60e4e515d394fe2170d85b982266a
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 132244
+          sha256: afef9212c25e7a6269f0d2209789eb97c28dc75b23f0e1a23480b21463beb1e4
+        rvv_lib.bin:
+          size: 163840
+          sha256: 5441190d4504ef40290806fc0115b05f971e6204260ec1e2db58d130c16ee726
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov8_cls/yolov8x-cls_build.log (2026-12-15)
+        board:
+          date: '2026-12-18'
+          images: 100 (test_data/eval100, coco128)
+          reference: onnxruntime FP32 (conversion/assets/onnx)
+          min_cosine_similarity: '0.999972514'
+          max_mae: '0.000006466'
+          max_abs_error: '0.002483'
+          tensors_passed: 1/1
+          result: PASS

@@ -1,0 +1,50 @@
+# YOLOV8 conversion assets — upstream checkpoints and exported ONNX
+#
+# The .pt checkpoints and .onnx files below ARE stored in Git so the repo is
+# self-contained: conversion -> compile -> board test can be reproduced from
+# this repository alone. Sizes and SHA256 are listed for verification
+# (checked by tools/verify_assets.py). The ONNX can also be regenerated
+# from the .pt with ../export_onnx_yolo.py.
+#
+# file                                  size        sha256
+# ------------------------------------  ----------  ----------------------------------------------------------------
+pt/yolov8l-cls.pt                       75193188    d8c5632820bd627110f8dee97fe42edbc30f0f8c097d42bd41a3a83dda20bd84
+pt/yolov8l-pose.pt                      89396617    4be6ab6c6eca601cb1b7356751cd93af42990abde92cab02c79652159f1dcf42
+pt/yolov8l-seg.pt                       92417004    ca3ec94c445aeaf79c2b57982fb451060f18a7561e2c20b4d26bb9dc1fcabf93
+pt/yolov8l.pt                           87792836    64c9115303f6a25575f82200d1b22ec409fa6bd7d08d0313884fc20d919478cd
+pt/yolov8m-cls.pt                       34285204    864010e833b46be542ed849b2eb0fdacf51e4679dc677c18dcc4505244d08ec1
+pt/yolov8m-pose.pt                      53266977    dbe539ea268db2534390942cfdf206e521f376f19e5415967a57f6a2ddfa3c90
+pt/yolov8m-seg.pt                       54921020    51fa7e5ef385efa6d5b1d8e31b73399be6ed5d7ca71bda4bd4b2794bb445c4f4
+pt/yolov8m.pt                           52136884    5d4a90cdc7a21786cc59cd19778e9eafff836df9e2da32524737c7ee6efe4fe5
+pt/yolov8n-cls.pt                       5563076     11fa19f2aea79bc960d680a13f82f22105982b325eb9e17a4a5e1a9f8245980a
+pt/yolov8n-pose.pt                      6832633     c6fa93dd1ee4a2c18c900a45c1d864a1c6f7aba75d84f91648a30b7fb641d212
+pt/yolov8n-seg.pt                       7071756     a7cd8f929e1903d78a12a48efecab430209f18dc46cb96c3599a5980c63c423c
+pt/yolov8n.pt                           6549796     f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36
+pt/yolov8s-cls.pt                       12856196    8079e739ded3ce0837ceaade760d6d17d496f38aaa4ed73c3da5b91ee5a9ca3c
+pt/yolov8s-pose.pt                      23513657    234314cd8baf62616791aceb9ea6ad5c19f26cf6c0d8f3a1bfce1e23b186cfb3
+pt/yolov8s-seg.pt                       23914764    0bac0770b55e5eb5b76a61bc535673288dcec36c2bc0cd25ee0d584c632f3413
+pt/yolov8s.pt                           22588772    1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a
+pt/yolov8x-cls.pt                       115090020   78eee110c8dddafcd5b0b7742eba9a351f117a2f67944c86019bd53138f00954
+pt/yolov8x-pose.pt                      139420105   7a9bf952c2fc1c07d4a1da00dbb4cfab5ed71f89cbe8824d51a8f7a61cee5825
+pt/yolov8x-seg.pt                       144101612   c333d6a7aff884ec821050eacdab29871f3edd10d996cf48746a02f8e01f1b5d
+pt/yolov8x.pt                           136890692   3df4ada6b4dad6d657868f2fdf7faecfb34dcfccf3a25c4b82079064718524c8
+onnx/yolov8l-cls.onnx                   149936948   9b70e3f10c8cd6eaa193aac42f9496fe4fb1fbeed1931edeb5fa2a9e11494d85
+onnx/yolov8l-pose.onnx                  178260540   c99fbe484860259bc9a41e5a081b3c40ed82e6b6c59cf6778e07e22d18f55ab3
+onnx/yolov8l-seg.onnx                   184194008   3d8bfd3dece635a00e1b32de34fb66d9f28e6487b5e3e5bde08a6c2929dd23c0
+onnx/yolov8l.onnx                       174960191   7de01115d0e3b079bc636c3d2d6249f7182ba45c98244e69b8e8b85055ab2827
+onnx/yolov8m-cls.onnx                   68235768    a8aeef04811d4b34f3d509a1fe520010435cb22ac9001446e4914298c3c86143
+onnx/yolov8m-pose.onnx                  106166778   d41863203d139cc5b20f7729deda6227b5c80171ebe9735dd4955d35bf174766
+onnx/yolov8m-seg.onnx                   109352722   68089ab884a220065439f36cf6fb66664da5e9c9705f67c02eaa09d5a5585544
+onnx/yolov8m.onnx                       103809533   de5a1a7d4c66bc80fdb18e9a2bda14fbbf83afd31bc005ab7a6c26f304c753cc
+onnx/yolov8n-cls.onnx                   10911239    f7ea083fd34153f5e1fb9079299adb7aeec45acaca0fad66e946ca5d902eb9de
+onnx/yolov8n-pose.onnx                  13514454    8c0580db8791bd4886f9c3899082a175ef8f3467fbbf89062b2b839927a14882
+onnx/yolov8n-seg.onnx                   13873364    3d6405a61efac56e65a55fc0bf6516a0e9e37392426dee7eab3b25eb50c2c918
+onnx/yolov8n.onnx                       12851034    bab1e71417b5040ba08cc7e908122fc8a0f5577266adfb423f17f001ddc5d520
+onnx/yolov8s-cls.onnx                   25472613    3981d7e90d3aa1e134c4066ca560e317161e5aae6ccf15f591f6a079ef98a7fc
+onnx/yolov8s-pose.onnx                  46817729    2d46efc77957948dfc0ecce304f1409e21e901378b62476e6b3b5c696ace27c2
+onnx/yolov8s-seg.onnx                   47498585    621caa38cd6f71e8d421b0097164db91925f7ac0d802828040f3833e113fa204
+onnx/yolov8s.onnx                       44869828    7d2368368fe0b162162cb139b28395a83a1c506bea532968b54e9e751745d09e
+onnx/yolov8x-cls.onnx                   229691444   13047a94bd9437e8038046824bd551ea34c14df5620c0d0ef301cd4812d794d8
+onnx/yolov8x-pose.onnx                  278247039   1c6059c4d7c4aa61af418dd2b238841a6bdfb47482d0fb5cf1d34ff575730d3a
+onnx/yolov8x-seg.onnx                   287490523   ee6ce48aa31b182d21482c4bcf6610b31ced065baeae538890b79bb20edec948
+onnx/yolov8x.onnx                       273089474   41050c9057d22ef5f1390aead692518f1306a75b8c97707bb823aa798dc7cb99
